@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XX科技有限公司 - 官网首页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        ul { list-style: none; }
+        a { text-decoration: none; color: #333; }
+        .container {
+            width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* 顶部导航 */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .nav-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        .nav-list {
+            display: flex;
+            gap: 35px;
+        }
+        .nav-list li a {
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        .nav-list li a:hover {
+            color: #0066cc;
+        }
+
+        /* 轮播横幅 */
+        .banner {
+            height: 450px;
+            background: linear-gradient(135deg, #0066cc, #0099ff);
+            display: flex;
+            align-items: center;
+            color: #fff;
+        }
+        .banner-text h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+        .banner-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+        .banner-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 30px;
+            background: #fff;
+            color: #0066cc;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .banner-btn:hover {
+            background: #004b99;
+            color: #fff;
+        }
+
+        /* 通用区块标题 */
+        .section-title {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+        .section-title h2 {
+            font-size: 30px;
+            color: #222;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title h2::after {
+            content: "";
+            width: 60px;
+            height: 3px;
+            background: #0066cc;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* 公司简介 */
+        .about {
+            padding-bottom: 60px;
+        }
+        .about-content {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-img {
+            width: 50%;
+            height: 300px;
+            background: #eee;
+            border-radius: 8px;
+        }
+        .about-text {
+            width: 50%;
+        }
+        .about-text h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #222;
+        }
+        .about-text p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+        /* 业务产品 */
+        .service {
+            background: #f7f9fc;
+            padding-bottom: 70px;
+        }
+        .service-list {
+            display: flex;
+            gap: 25px;
+        }
+        .service-item {
+            flex: 1;
+            background: #fff;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .service-item:hover {
+            transform: translateY(-8px);
+        }
+        .service-item h4 {
+            font-size: 19px;
+            margin: 15px 0;
+            color: #222;
+        }
+        .service-item p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* 核心优势 */
+        .advantage {
+            padding-bottom: 70px;
+        }
+        .adv-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .adv-item {
+            text-align: center;
+            padding: 25px 15px;
+        }
+        .adv-item h4 {
+            margin: 12px 0;
+            color: #0066cc;
+        }
+
+        /* 新闻动态 */
+        .news {
+            background: #f7f9fc;
+            padding-bottom: 70px;
+        }
+        .news-list {
+            display: flex;
+            gap: 25px;
+        }
+        .news-item {
+            flex: 1;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .news-box {
+            height: 180px;
+            background: #eef2f7;
+        }
+        .news-info {
+            padding: 18px;
+        }
+        .news-info h4 {
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+        .news-info p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* 页脚 */
+        footer {
+            background: #1a2334;
+            color: #ccc;
+            padding: 50px 0 25px;
+        }
+        .foot-wrap {
+            display: flex;
+            justify-content: space-between;
+        }
+        .foot-col h4 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        .foot-col li {
+            margin-bottom: 10px;
+        }
+        .foot-col a {
+            color: #bbb;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 14px;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 1200px) {
+            .container { width: 100%; }
+        }
+        @media (max-width: 768px) {
+            .nav-list { display: none; }
+            .about-content, .service-list, .news-list { flex-direction: column; }
+            .about-img, .about-text { width: 100%; }
+            .adv-list { grid-template-columns: repeat(2,1fr); }
+            .banner { height: 320px; }
+            .banner-text h1 { font-size: 28px; }
+            .foot-wrap { flex-direction: column; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container nav-wrap">
+            <a href="#" class="logo">XX科技有限公司</a>
+            <ul class="nav-list">
+                <li><a href="#" style="color:#0066cc">首页</a></li>
+                <li><a href="#about">关于我们</a></li>
+                <li><a href="#service">业务产品</a></li>
+                <li><a href="#advantage">核心优势</a></li>
+                <li><a href="#news">新闻资讯</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 首页轮播横幅 -->
+    <section class="banner">
+        <div class="container banner-text">
+            <h1>专注数字化解决方案 · 赋能企业发展</h1>
+            <p>多年行业深耕，为中小企业提供软件开发、系统定制、信息化建设、技术运维一站式服务，助力传统企业转型升级。</p>
+            <a href="#contact" class="banner-btn">立即咨询</a>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>关于我们</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-img"></div>
+                <div class="about-text">
+                    <h3>XX科技有限公司</h3>
+                    <p>本公司成立于2015年，是一家集软件研发、信息化系统搭建、互联网技术服务于一体的高新技术企业。</p>
+                    <p>公司拥有专业研发团队，深耕政企、制造、物流、零售等多个行业，坚持以客户需求为核心，量身定制稳定、高效、易用的数字化管理方案。</p>
+                    <p>多年来已服务数百家企业客户，积累成熟项目实施经验，提供从需求调研、开发部署、后期运维全周期技术支持。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 业务产品 -->
+    <section id="service" class="service">
+        <div class="container">
+            <div class="section-title">
+                <h2>业务产品</h2>
+            </div>
+            <div class="service-list">
+                <div class="service-item">
+                    <h4>定制软件开发</h4>
+                    <p>ERP、进销存、CRM、MES等企业内部管理系统定制开发</p>
+                </div>
+                <div class="service-item">
+                    <h4>网站小程序开发</h4>
+                    <p>企业官网、商城、小程序、公众号、H5页面定制设计开发</p>
+                </div>
+                <div class="service-item">
+                    <h4>系统运维部署</h4>
+                    <p>服务器部署、数据库优化、系统维护、安全防护、故障排查</p>
+                </div>
+                <div class="service-item">
+                    <h4>数字化咨询规划</h4>
+                    <p>企业信息化方案规划、流程梳理、转型升级整体方案设计</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心优势 -->
+    <section id="advantage" class="advantage">
+        <div class="container">
+            <div class="section-title">
+                <h2>我们优势</h2>
+            </div>
+            <div class="adv-list">
+                <div class="adv-item">
+                    <h4>专业团队</h4>
+                    <p>多年资深技术研发人员</p>
+                </div>
+                <div class="adv-item">
+                    <h4>性价比高</h4>
+                    <p>透明报价，无隐形消费</p>
+                </div>
+                <div class="adv-item">
+                    <h4>快速交付</h4>
+                    <p>标准化流程，项目周期可控</p>
+                </div>
+                <div class="adv-item">
+                    <h4>终身售后</h4>
+                    <p>长期运维，及时响应问题</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新闻资讯 -->
+    <section id="news" class="news">
+        <div class="container">
+            <div class="section-title">
+                <h2>新闻动态</h2>
+            </div>
+            <div class="news-list">
+                <div class="news-item">
+                    <div class="news-box"></div>
+                    <div class="news-info">
+                        <h4>公司荣获高新技术企业认定</h4>
+                        <p>2026-06-15</p>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-box"></div>
+                    <div class="news-info">
+                        <h4>成功签约多家制造业数字化改造项目</h4>
+                        <p>2026-05-28</p>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-box"></div>
+                    <div class="news-info">
+                        <h4>技术团队开展新一轮产品迭代升级研讨</h4>
+                        <p>2026-05-10</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚&联系我们 -->
+    <footer id="contact">
+        <div class="container">
+            <div class="foot-wrap">
+                <div class="foot-col">
+                    <h4>关于公司</h4>
+                    <ul>
+                        <li><a href="#">企业简介</a></li>
+                        <li><a href="#">发展历程</a></li>
+                        <li><a href="#">企业文化</a></li>
+                        <li><a href="#">荣誉资质</a></li>
+                    </ul>
+                </div>
+                <div class="foot-col">
+                    <h4>业务服务</h4>
+                    <ul>
+                        <li><a href="#">软件定制</a></li>
+                        <li><a href="#">网站开发</a></li>
+                        <li><a href="#">小程序开发</a></li>
+                        <li><a href="#">运维服务</a></li>
+                    </ul>
+                </div>
+                <div class="foot-col">
+                    <h4>联系我们</h4>
+                    <ul>
+                        <li>电话：0755-88888888</li>
+                        <li>邮箱：contact@xxx.com</li>
+                        <li>地址：深圳市龙华区XX产业园</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 XX科技有限公司 版权所有 | 粤ICP备12345678号
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 简单平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                const targetEle = document.querySelector(targetId);
+                if(targetEle) {
+                    targetEle.scrollIntoView({ behavior: 'smooth' });
+                }
+            })
+        })
+    </script>
+</body>
+</html>
